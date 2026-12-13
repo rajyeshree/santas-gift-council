@@ -10,3 +10,6 @@ dist/
 .vscode/
 .idea/
 *.db
+
+# TypeScript build artifacts
+*.tsbuildinfo
