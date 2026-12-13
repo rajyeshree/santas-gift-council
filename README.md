@@ -1,122 +1,115 @@
-# Santa's Workshop — The Gift Council
+﻿# Santa's Gift Council 🎅
 
-> **"Three Elves. Three Opinions. One Perfect Gift."**
+### Three elves. Three perspectives. One perfect gift.
 
-Built for the **AI Sprouts Winter Hackathon**, **Santa's Workshop — The Gift Council** is an interactive, AI-powered Christmas gift recommendation web application. Instead of giving users a flat list of links, the app invites them into Santa's workshop where three distinct AI elves debate gift candidates tailored to a recipient's interests and Indian Rupee (₹) budget before Santa makes an explainable final choice.
+Santa's Gift Council is an AI-powered gift recommendation application that brings three unique AI personalities together to help you find thoughtful gifts within your budget.
 
----
+## 🎁 Live Demo
 
-## Problem & Solution
+**Try the application:**  
+https://santas-gift-council-cyan.vercel.app/
 
-**Problem:** Holiday gift shopping often feels overwhelming—generic "top 10 gifts" lists ignore the recipient's personality, miss budget constraints, and force buyers to guess between practical utility, emotional warmth, and surprise value.
+## ✨ What It Does
 
-**Solution:** Santa's Gift Council models gift selection as a multi-agent debate:
-1. **Gift Candidate Engine** generates structured gift candidates tailored to the recipient's interests and INR budget.
-2. **Three Distinct Elf Advisors** evaluate and debate the options from competing philosophies:
-   - **Barnaby (The Practical Elf):** Durability, everyday usefulness, and rupee-for-rupee value.
-   - **Rosie (The Sentimental Elf):** Emotional resonance, personal meaning, and shared memories.
-   - **Jinx (The Chaotic Elf):** Originality, delight, and unexpected holiday plot twists.
-3. **Santa's Decision Engine** weighs all three pitches across a transparent 5-criterion framework (Budget Fit, Personal Relevance, Practical Value, Emotional Significance, Originality) and explains why the winning gift beat the others.
+Tell Santa about the recipient, their interests, and your budget. Three AI elves independently recommend gifts, debate their choices, and let Santa make the final decision.
 
----
+### Meet the Elves
 
-## Key Features
+- **Barnaby – The Practical Elf:** Focuses on usefulness, durability, and value for money.
+- **Rosie – The Sentimental Elf:** Looks for meaningful, personal, and emotionally thoughtful gifts.
+- **Jinx – The Chaotic Elf:** Thinks outside the box and suggests unusual, creative gifts.
 
-- **Santa's Gift Finder (Screen 1):** Split-screen winter workshop interface with INR (`₹`) budget slider + numeric input, required interest validation, quick-start presets, and optional recipient context (name, age group, relationship, occasion, preferred category).
-- **The Elves' Debate (Screen 2):** Live speaking indicators, typewriter dialogue reveals, character-specific cards, estimated prices, and council banter referencing the other elves—plus **"Ask the Elves Again"** with optional direction notes.
-- **Santa's Final Choice (Screen 3):** Golden verdict card with Santa's quote, interest & budget fit explanations, debate comparison, 5-point evaluation breakdown, and explicit price-estimate disclaimer.
-- **Multi-Recipient Gift Dashboard (Screen 4):** Save gifts for multiple recipients, filter by recipient, search history, inspect full debate details in a modal, and delete entries—persisted across refreshes in SQLite.
-- **Transparent Demo Workshop Mode:** When `GEMINI_API_KEY` is not configured, the backend activates an explicitly labelled **Demo Workshop Mode** (never masquerading simulated output as live Gemini AI).
+### Santa's Final Decision
 
----
+After considering all three recommendations, Santa selects a winner and explains why it is the best match.
 
-## Technology Stack
+## 🚀 Features
 
-- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS v4, Framer Motion, Lucide React
-- **Backend:** Python, FastAPI, Pydantic v2, Uvicorn, SQLite (`backend/data/workshop.db`)
-- **AI Integration:** Google Gemini API (`google-genai`) with structured JSON outputs (`response_schema`) and per-character system instructions
+- AI-powered personalized gift recommendations.
+- Three distinct AI personalities.
+- Interactive gift council experience.
+- Budget-aware gift suggestions.
+- Santa's final decision and explanation.
+- Gift images and visual presentation.
+- Live AI generation powered by Google Gemini.
+- Responsive web interface.
 
----
+## 🛠️ Technology Stack
 
-## Architecture Overview
+**Frontend**
+- React
+- TypeScript
+- Vite
+
+**Backend**
+- Python
+- FastAPI
+- Google Gemini AI
+
+**Deployment**
+- Vercel – Frontend
+- Render – Backend
+
+## 🏗️ Project Structure
 
 ```text
-User Input (Interests + INR Budget + Optional Context)
-        │
-        ▼
-POST /api/council/convene (FastAPI)
-        │
-        ├──► Stage 1: Gift Recommendation Engine (Gemini Structured JSON -> 4 Candidates)
-        │
-        ├──► Stage 2: Parallel 3-Elf Debate (asyncio.gather)
-        │       ├── Practical Elf (Barnaby)  — value, durability, utility
-        │       ├── Sentimental Elf (Rosie)  — emotion, meaning, memories
-        │       └── Chaotic Elf (Jinx)       — surprise, novelty, delight
-        │
-        └──► Stage 3: Santa's Decision Engine
-                └── Evaluates candidates + 3 elf arguments -> Winning Gift + Breakdown
+santas-gift-council/
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── package-lock.json
+│
+├── backend/
+│   └── app/
+│       └── main.py
+│
+├── .gitignore
+└── README.md
 ```
 
----
+## 💻 Run Locally
 
-## Installation & Local Setup
+### 1. Clone the repository
 
-### Prerequisites
-- Node.js 20+ and npm
-- Python 3.11+ (with `uv` or `pip`)
-- Optional for live AI: a Google Gemini API key (`GEMINI_API_KEY`)
-
-### 1. Backend Setup
-
-```powershell
-cd backend
-copy .env.example .env
-# Edit .env and add your GEMINI_API_KEY (leave blank to test explicitly labelled Demo Mode)
-uv venv .venv
-.venv\Scripts\activate
-uv pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+```bash
+git clone https://github.com/rajyeshree/santas-gift-council.git
+cd santas-gift-council
 ```
 
-### 2. Frontend Setup
+### 2. Start the frontend
 
-```powershell
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser. Vite proxies `/api/*` requests directly to `http://127.0.0.1:8000`.
+### 3. Backend configuration
+
+The backend requires its environment variables and Python dependencies to be configured.
+
+Set your own Gemini API key securely in the backend environment. Never commit API keys or secrets to GitHub.
+
+The frontend uses the following environment variable to connect to the backend:
+
+```env
+VITE_API_BASE_URL=https://santas-gift-council-1.onrender.com
+```
+
+For local development, set this variable to your local backend address instead.
+
+## 🌐 Links
+
+- **Live Application:** https://santas-gift-council-cyan.vercel.app/
+- **GitHub Repository:** https://github.com/rajyeshree/santas-gift-council
+
+## 🎄 The Idea
+
+Gift-giving should be personal, thoughtful, and fun.
+
+Santa's Gift Council combines different perspectives through AI to make choosing a gift feel like a conversation with a council of creative advisors.
 
 ---
 
-## Environment Variables
-
-Configure `backend/.env` (see `backend/.env.example`):
-
-| Variable | Description | Default |
-|---|---|---|
-| `GEMINI_API_KEY` | Google Gemini API key (keep secret; never put in frontend) | *(empty -> Demo Mode)* |
-| `GEMINI_MODEL` | Gemini model ID | `gemini-2.5-flash` |
-| `ALLOWED_ORIGINS` | Comma-separated CORS origins | `http://localhost:5173,http://127.0.0.1:5173` |
-| `DATABASE_PATH` | SQLite file path for saved gifts & history | `./data/workshop.db` |
-| `AI_TIMEOUT_SECONDS` | Per-stage AI timeout in seconds | `35` |
-
-Optional frontend environment variable (`frontend/.env.example`):
-- `VITE_API_BASE_URL` — set in production when deploying frontend (e.g. Vercel) separately from backend (e.g. Render).
-
----
-
-## Deployment Notes
-
-- **Frontend (Vercel):** Root directory `frontend`, build command `npm run build`, output directory `dist`, set `VITE_API_BASE_URL` to your deployed FastAPI URL.
-- **Backend (Render):** Root directory `backend`, build command `pip install -r requirements.txt`, start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, set `GEMINI_API_KEY` and `ALLOWED_ORIGINS`.
-
----
-
-## Limitations & Responsible AI Notes
-
-- **Estimated Prices Only:** All INR (`₹`) prices are AI-generated planning estimates and are not live retail or marketplace quotes.
-- **Demo Mode Transparency:** Without a configured `GEMINI_API_KEY`, the server runs a deterministic Demo Workshop Engine and displays an explicit Demo Mode banner in the UI.
-- **Privacy:** Built for fictional/gift-planning descriptions; users should avoid entering sensitive personal data.
-- **Assets:** Character illustrations in `frontend/public/images/` were custom-generated for this hackathon project; UI icons are provided by `lucide-react`.
+Made with ❤️ and a little Christmas magic.
